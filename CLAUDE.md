@@ -10,7 +10,6 @@ O Vanguard Camp é o gerenciador de campeonatos de jiu-jitsu da Vanguard. **A v1
 - Plano (arquitetura + tarefas T0–T33): [docs/superpowers/plans/2026-12-09-inscricao-atletas-plan.md](docs/superpowers/plans/2026-12-09-inscricao-atletas-plan.md)
 - Checklist (acompanhamento: marque os itens conforme as tarefas forem concluídas): [docs/superpowers/plans/2026-12-09-inscricao-atletas-checklist.md](docs/superpowers/plans/2026-12-09-inscricao-atletas-checklist.md)
 
-
 ## Idioma
 
 Documentos, nomes do domínio (`Inscricao`, `Campeonato`, `Responsavel`, `Faixa`…), nomes de erros e textos da interface ficam em **português do Brasil**. Identificadores do domínio em português, sem acento. A interface é pt-BR e mobile-first em `/inscricao` e `/consulta`.
@@ -42,6 +41,14 @@ A regra de dependência é garantida fisicamente pelo `package.json` de cada pac
 - O público nunca acessa as tabelas diretamente: o RLS bloqueia o papel anônimo e todos os fluxos públicos passam por server actions que usam a service role no servidor.
 
 ## Fluxo de trabalho
+
+Cada fase do plano começa em uma branch nova a partir da `main` (`fase-<n>-<tema>`, ex.: `fase-1-dominio`).
+
+Antes de criar qualquer branch nova, nesta ordem:
+
+1. Atualize a `main` local (`git checkout main && git pull origin main`) para pegar o código mais recente.
+2. Na `main` atualizada, confira no checklist se todas as tarefas das fases **anteriores** à fase que vai começar estão marcadas e mescladas. Se faltar alguma, avise o usuário antes de seguir.
+3. Só então crie a branch a partir dessa `main`.
 
 TDD estrito em cada tarefa: teste falhando → código mínimo → teste verde → refatoração → `pnpm test` verde; depois marque o item no checklist.
 
