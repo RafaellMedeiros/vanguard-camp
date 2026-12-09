@@ -36,3 +36,18 @@ export class LimiteDeConsultasExcedido extends ErroDeDominio {
     super('Muitas consultas em pouco tempo: aguarde um minuto e tente novamente');
   }
 }
+
+export class InscricaoNaoEncontrada extends ErroDeDominio {
+  constructor() {
+    super('Inscrição não encontrada');
+  }
+}
+
+/** Reabrir ou editar uma inscrição esbarra em outra ativa com o mesmo telefone + nascimento. */
+export class InscricaoConflitante extends ErroDeDominio {
+  constructor(readonly inscricaoConflitanteId: string) {
+    super(
+      'Já existe outra inscrição ativa com o mesmo telefone e data de nascimento neste campeonato',
+    );
+  }
+}

@@ -181,6 +181,17 @@ export function testarContratoInscricaoRepository(
         ]);
       });
 
+      it('busca sem diferenciar acentos, nos dois sentidos', async () => {
+        await repo.salvar(
+          adulto('e', { nome: 'José Álvares', telefone: '(11) 90000-0005', em: minutos(5) }),
+        );
+        expect((await repo.listar('camp-1', { busca: 'jose alvares' })).map((i) => i.id)).toEqual([
+          'e',
+        ]);
+        expect((await repo.listar('camp-1', { busca: 'ÁLVARES' })).map((i) => i.id)).toEqual(['e']);
+        expect((await repo.listar('camp-1', { busca: 'brúno' })).map((i) => i.id)).toEqual(['b']);
+      });
+
       it('combina status e busca', async () => {
         expect(
           (await repo.listar('camp-1', { status: 'pendente', busca: 'lima' })).map((i) => i.id),

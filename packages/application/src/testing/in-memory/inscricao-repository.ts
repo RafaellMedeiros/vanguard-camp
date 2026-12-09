@@ -1,6 +1,12 @@
 import type { FiltroInscricoes, InscricaoRepository } from '../../ports';
 import type { DataNascimento, Inscricao, Telefone } from '@vanguard-camp/domain';
 
+const semAcento = (texto: string): string =>
+  texto
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase();
+
 export class InMemoryInscricaoRepository implements InscricaoRepository {
   private readonly porIdMap = new Map<string, Inscricao>();
 
@@ -37,13 +43,13 @@ export class InMemoryInscricaoRepository implements InscricaoRepository {
   }
 
   async listar(campeonatoId: string, filtro: FiltroInscricoes = {}): Promise<Inscricao[]> {
-    const busca = filtro.busca?.trim().toLowerCase();
+    const busca = filtro.busca === undefined ? undefined : semAcento(filtro.busca.trim());
     return this.maisRecentesPrimeiro(
       this.todas().filter(
         (i) =>
           i.campeonatoId === campeonatoId &&
           (filtro.status === undefined || i.status.valor === filtro.status) &&
-          (!busca || i.nome.valor.toLowerCase().includes(busca)),
+          (!busca || semAcento(i.nome.valor).includes(busca)),
       ),
     );
   }
