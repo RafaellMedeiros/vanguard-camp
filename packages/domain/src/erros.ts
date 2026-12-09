@@ -28,3 +28,21 @@ export class PesoInvalido extends ErroDeDominio {
     super(`Peso inválido: informe um valor maior que zero, com no máximo uma casa decimal (recebido: ${valor})`);
   }
 }
+
+export class NomeInvalido extends ErroDeDominio {
+  constructor() {
+    super('Nome inválido: não pode ser vazio');
+  }
+}
+
+export class EmailInvalido extends ErroDeDominio {
+  constructor(entrada: string) {
+    super(`E-mail inválido: "${entrada}"`);
+  }
+}
+
+export class AcademiaInvalida extends ErroDeDominio {
+  constructor() {
+    super('Academia inválida: informe "Vanguard" ou o nome da academia');
+  }
+}

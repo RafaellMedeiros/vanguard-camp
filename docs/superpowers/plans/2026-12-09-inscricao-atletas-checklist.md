@@ -21,7 +21,7 @@ Regra para marcar um item: **teste escrito e falhando → código mínimo → te
   Testar e implementar as listas fechadas (faixas infantis e adultas, os status pendente/aprovada/recusada), rejeitando qualquer valor fora da lista.
 - [x] **T4 — `Peso`**
   Testar e implementar o peso em kg: maior que zero e com no máximo uma casa decimal.
-- [ ] **T5 — `NomeCompleto`, `Email`, `Academia`**
+- [x] **T5 — `NomeCompleto`, `Email`, `Academia`**
   Testar e implementar a validação de nome não vazio, e-mail opcional mas válido quando informado, e academia "Vanguard" ou outro nome em texto não vazio.
 - [ ] **T6 — `Responsavel` e `Consentimento`**
   Testar e implementar o responsável (nome, telefone, parentesco; "outro" exige descrição) e o aceite do termo (data/hora, versão, se foi aceito pelo responsável).
