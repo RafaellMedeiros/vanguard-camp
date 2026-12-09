@@ -17,7 +17,7 @@ Regra para marcar um item: **teste escrito e falhando → código mínimo → te
   Testar e implementar o objeto que aceita telefone com ou sem máscara, guarda só os dígitos e rejeita número sem DDD ou com tamanho inválido de celular.
 - [x] **T2 — `DataNascimento` e cálculo de idade**
   Testar e implementar a data de nascimento e o cálculo de idade numa data de referência, incluindo o aniversário no próprio dia e quem nasceu em 29/02.
-- [ ] **T3 — `Sexo`, `Faixa`, `StatusInscricao`**
+- [x] **T3 — `Sexo`, `Faixa`, `StatusInscricao`**
   Testar e implementar as listas fechadas (faixas infantis e adultas, os status pendente/aprovada/recusada), rejeitando qualquer valor fora da lista.
 - [ ] **T4 — `Peso`**
   Testar e implementar o peso em kg: maior que zero e com no máximo uma casa decimal.

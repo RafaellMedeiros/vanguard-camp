@@ -16,3 +16,9 @@ export class DataInvalida extends ErroDeDominio {
     super(`Data inválida: ${motivo}`);
   }
 }
+
+export class ValorForaDaLista extends ErroDeDominio {
+  constructor(campo: string, valor: string, validos: readonly string[]) {
+    super(`${campo} inválido: "${valor}" (válidos: ${validos.join(', ')})`);
+  }
+}
