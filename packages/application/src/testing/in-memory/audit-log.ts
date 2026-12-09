@@ -1,4 +1,4 @@
-import type { AuditLog, RegistroAuditoria } from '@vanguard-camp/application';
+import type { AuditLog, RegistroAuditoria } from '../../ports';
 
 export class InMemoryAuditLog implements AuditLog {
   readonly registros: RegistroAuditoria[] = [];

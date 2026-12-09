@@ -45,13 +45,13 @@ Regra para marcar um item: **teste escrito e falhando → código mínimo → te
 
 ## Fase 3 — Casos de uso públicos (`packages/application`)
 
-- [ ] **T14 — Fazer inscrição**
+- [x] **T14 — Fazer inscrição**
   Testar e implementar o caso de uso: dá erro sem campeonato ativo, com prazo vencido ou com foto inválida (tipo ou acima de 5 MB). No sucesso, salva a inscrição como pendente com a versão do termo aceito.
-- [ ] **T15 — Duplicidade na inscrição**
+- [x] **T15 — Duplicidade na inscrição**
   Testar e implementar o bloqueio quando já existe inscrição pendente ou aprovada com o mesmo telefone + nascimento. A nova inscrição é permitida se a anterior foi recusada ou se a existente é de outro campeonato.
-- [ ] **T16 — Consultar inscrição**
+- [x] **T16 — Consultar inscrição**
   Testar e implementar a consulta, que devolve só nome, foto (URL temporária), faixa, status e motivo. O teste garante que telefone, nascimento, peso, e-mail e responsável **não** aparecem. A consulta mostra a inscrição mais recente; quando nada é encontrado, a mensagem é genérica e traz o contato da organização.
-- [ ] **T17 — Limite de tentativas na consulta**
+- [x] **T17 — Limite de tentativas na consulta**
   Testar e implementar o limite de 10 consultas por minuto por IP: a 11ª é negada e outro IP não é afetado.
 
 ## Fase 4 — Casos de uso do admin

@@ -1,4 +1,4 @@
-import type { Clock, RateLimiter } from '@vanguard-camp/application';
+import type { Clock, RateLimiter } from '../../ports';
 
 export interface ConfigLimite {
   limite: number;

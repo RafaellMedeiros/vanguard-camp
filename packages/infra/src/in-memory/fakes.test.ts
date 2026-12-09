@@ -1,10 +1,12 @@
 import { FotoRef } from '@vanguard-camp/domain';
 import { describe, expect, it } from 'vitest';
-import { FixedClock } from './fixed-clock';
-import { InMemoryAuditLog } from './audit-log';
-import { InMemoryFotoStorage } from './foto-storage';
-import { InMemoryRateLimiter } from './rate-limiter';
-import { SequentialIdGenerator } from './sequential-id-generator';
+import {
+  FixedClock,
+  InMemoryAuditLog,
+  InMemoryFotoStorage,
+  InMemoryRateLimiter,
+  SequentialIdGenerator,
+} from './index';
 
 describe('FixedClock', () => {
   it('devolve sempre o instante fixado', () => {

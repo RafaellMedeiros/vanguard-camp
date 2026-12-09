@@ -1,4 +1,4 @@
-import type { CampeonatoRepository } from '@vanguard-camp/application';
+import type { CampeonatoRepository } from '../../ports';
 import type { Campeonato } from '@vanguard-camp/domain';
 
 export class InMemoryCampeonatoRepository implements CampeonatoRepository {

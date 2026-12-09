@@ -1,4 +1,4 @@
-import type { FiltroInscricoes, InscricaoRepository } from '@vanguard-camp/application';
+import type { FiltroInscricoes, InscricaoRepository } from '../../ports';
 import type { DataNascimento, Inscricao, Telefone } from '@vanguard-camp/domain';
 
 export class InMemoryInscricaoRepository implements InscricaoRepository {

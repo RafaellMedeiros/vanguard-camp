@@ -1,4 +1,4 @@
-import type { Clock } from '@vanguard-camp/application';
+import type { Clock } from '../../ports';
 
 export class FixedClock implements Clock {
   private instante: Date;
