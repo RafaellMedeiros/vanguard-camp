@@ -40,6 +40,18 @@ export interface DadosCriarInscricao extends DadosAtleta {
   criadaEm: Date;
 }
 
+export type AlteracoesInscricao = Partial<Omit<DadosAtleta, 'email'>> & {
+  /** `null` remove o e-mail. */
+  email?: Email | null;
+  responsavel?: Responsavel;
+};
+
+export interface ContextoEdicao {
+  campeonato: Campeonato;
+  alteradaPor: string;
+  agora: Date;
+}
+
 interface Estado extends DadosAtleta {
   id: string;
   campeonatoId: string;
@@ -131,13 +143,42 @@ export class Inscricao {
     return this.mudarStatus('pendente', undefined, alteradaPor, agora);
   }
 
+  /**
+   * Edita qualquer campo e revalida a menoridade na data do evento: menor exige responsável;
+   * quem passa a ser maior perde o responsável. O aceite original do termo é preservado
+   * (é um fato histórico) e o status não muda.
+   */
+  editar(alteracoes: AlteracoesInscricao, ctx: ContextoEdicao): Inscricao {
+    const { email, responsavel: novoResponsavel, ...campos } = alteracoes;
+    const definidos = Object.fromEntries(Object.entries(campos).filter(([, v]) => v !== undefined));
+    const { email: emailAtual, responsavel: responsavelAtual, ...base } = this.estado();
+    const nascimento = alteracoes.nascimento ?? this.nascimento;
+    const menor = ctx.campeonato.ehMenorNaDataDoEvento(nascimento);
+    const responsavel = novoResponsavel ?? responsavelAtual;
+    if (menor && !responsavel) throw new ResponsavelObrigatorio();
+    const emailFinal = email === undefined ? emailAtual : (email ?? undefined);
+    return new Inscricao({
+      ...base,
+      ...definidos,
+      ...(emailFinal ? { email: emailFinal } : {}),
+      ...(menor && responsavel ? { responsavel } : {}),
+      alteradaPor: ctx.alteradaPor,
+      alteradaEm: ctx.agora,
+    });
+  }
+
+  trocarFoto(foto: FotoRef, alteradaPor: string, agora: Date): Inscricao {
+    return new Inscricao({ ...this.estado(), foto, alteradaPor, alteradaEm: agora });
+  }
+
   private mudarStatus(
     status: 'pendente' | 'aprovada' | 'recusada',
     motivoRecusa: string | undefined,
     alteradaPor: string,
     agora: Date,
   ): Inscricao {
-    const { motivoRecusa: _antigo, ...resto } = this.estado();
+    const resto = this.estado();
+    delete resto.motivoRecusa;
     return new Inscricao({
       ...resto,
       status: StatusInscricao.criar(status),

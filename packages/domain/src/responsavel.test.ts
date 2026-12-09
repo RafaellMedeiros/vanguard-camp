@@ -13,21 +13,27 @@ describe('Responsavel', () => {
     expect(Responsavel.criar({ ...base, parentesco: 'pai' }).parentesco).toEqual({ tipo: 'pai' });
   });
   it('"outro" exige descrição não vazia', () => {
-    expect(Responsavel.criar({ ...base, parentesco: 'outro', descricaoParentesco: ' tia ' }).parentesco).toEqual({
+    expect(
+      Responsavel.criar({ ...base, parentesco: 'outro', descricaoParentesco: ' tia ' }).parentesco,
+    ).toEqual({
       tipo: 'outro',
       descricao: 'tia',
     });
     expect(() => Responsavel.criar({ ...base, parentesco: 'outro' })).toThrow(ParentescoInvalido);
-    expect(() => Responsavel.criar({ ...base, parentesco: 'outro', descricaoParentesco: '  ' })).toThrow(
-      ParentescoInvalido,
-    );
+    expect(() =>
+      Responsavel.criar({ ...base, parentesco: 'outro', descricaoParentesco: '  ' }),
+    ).toThrow(ParentescoInvalido);
   });
   it('rejeita parentesco fora da lista', () => {
     expect(() => Responsavel.criar({ ...base, parentesco: 'primo' })).toThrow(ParentescoInvalido);
   });
   it('valida nome e telefone', () => {
-    expect(() => Responsavel.criar({ ...base, nome: ' ', parentesco: 'pai' })).toThrow(NomeInvalido);
-    expect(() => Responsavel.criar({ ...base, telefone: '123', parentesco: 'pai' })).toThrow(TelefoneInvalido);
+    expect(() => Responsavel.criar({ ...base, nome: ' ', parentesco: 'pai' })).toThrow(
+      NomeInvalido,
+    );
+    expect(() => Responsavel.criar({ ...base, telefone: '123', parentesco: 'pai' })).toThrow(
+      TelefoneInvalido,
+    );
   });
 });
 
@@ -40,9 +46,9 @@ describe('Consentimento', () => {
     expect(c.aceitoPeloResponsavel).toBe(true);
   });
   it('rejeita versão vazia e data inválida', () => {
-    expect(() => Consentimento.criar({ aceitoEm: quando, versao: ' ', aceitoPeloResponsavel: false })).toThrow(
-      ConsentimentoInvalido,
-    );
+    expect(() =>
+      Consentimento.criar({ aceitoEm: quando, versao: ' ', aceitoPeloResponsavel: false }),
+    ).toThrow(ConsentimentoInvalido);
     expect(() =>
       Consentimento.criar({ aceitoEm: new Date('x'), versao: 'v1', aceitoPeloResponsavel: false }),
     ).toThrow(ConsentimentoInvalido);

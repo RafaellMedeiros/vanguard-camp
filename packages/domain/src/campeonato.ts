@@ -39,7 +39,8 @@ export class Campeonato {
     if (nome === '') throw new CampeonatoInvalido('nome é obrigatório');
     if (contato === '') throw new CampeonatoInvalido('contato da organização é obrigatório');
     if (versao === '' || texto === '') throw new CampeonatoInvalido('termo exige versão e texto');
-    if (Number.isNaN(dados.prazoInscricao.getTime())) throw new CampeonatoInvalido('prazo de inscrição inválido');
+    if (Number.isNaN(dados.prazoInscricao.getTime()))
+      throw new CampeonatoInvalido('prazo de inscrição inválido');
     return new Campeonato(
       dados.id,
       nome,

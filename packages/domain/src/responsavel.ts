@@ -58,7 +58,8 @@ export class Consentimento {
   static criar(dados: DadosConsentimento): Consentimento {
     const versao = dados.versao.trim();
     if (versao === '') throw new ConsentimentoInvalido('versão do termo é obrigatória');
-    if (Number.isNaN(dados.aceitoEm.getTime())) throw new ConsentimentoInvalido('data/hora do aceite inválida');
+    if (Number.isNaN(dados.aceitoEm.getTime()))
+      throw new ConsentimentoInvalido('data/hora do aceite inválida');
     return new Consentimento(new Date(dados.aceitoEm), versao, dados.aceitoPeloResponsavel);
   }
 }

@@ -17,7 +17,17 @@ export class Sexo {
 }
 
 /** Faixas infantis (cinza, amarela, laranja, verde) e adultas, da menor para a maior. */
-export const FAIXAS = ['branca', 'cinza', 'amarela', 'laranja', 'verde', 'azul', 'roxa', 'marrom', 'preta'] as const;
+export const FAIXAS = [
+  'branca',
+  'cinza',
+  'amarela',
+  'laranja',
+  'verde',
+  'azul',
+  'roxa',
+  'marrom',
+  'preta',
+] as const;
 export type FaixaValor = (typeof FAIXAS)[number];
 
 export class Faixa {

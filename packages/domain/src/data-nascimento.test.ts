@@ -8,9 +8,12 @@ describe('DataCivil', () => {
   it('cria a partir de ISO e devolve ISO', () => {
     expect(d('2000-05-17').iso).toBe('2000-05-17');
   });
-  it.each(['2000-13-01', '2001-02-29', '2000-00-10', '17/05/2000', '', '2000-5-17'])('rejeita %j', (e) => {
-    expect(() => DataCivil.criar(e)).toThrow(DataInvalida);
-  });
+  it.each(['2000-13-01', '2001-02-29', '2000-00-10', '17/05/2000', '', '2000-5-17'])(
+    'rejeita %j',
+    (e) => {
+      expect(() => DataCivil.criar(e)).toThrow(DataInvalida);
+    },
+  );
   it('aceita 29/02 em ano bissexto', () => {
     expect(d('2000-02-29').iso).toBe('2000-02-29');
   });

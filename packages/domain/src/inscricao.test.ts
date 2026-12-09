@@ -37,12 +37,14 @@ describe('Inscricao.criar', () => {
   });
 
   it('menor sem responsável: erro', () => {
-    const { responsavel: _r, ...semResponsavel } = dadosMenor();
+    const semResponsavel = dadosMenor();
+    delete semResponsavel.responsavel;
     expect(() => Inscricao.criar(semResponsavel)).toThrow(ResponsavelObrigatorio);
   });
 
   it('menoridade vale na data do evento: 17 anos e 364 dias no evento exige responsável', () => {
-    const { responsavel: _r, ...base } = dadosMenor();
+    const base = dadosMenor();
+    delete base.responsavel;
     const quaseMaior = { ...base, nascimento: DataNascimento.criar('2009-03-21') };
     expect(() => Inscricao.criar(quaseMaior)).toThrow(ResponsavelObrigatorio);
     const maior = { ...base, nascimento: DataNascimento.criar('2009-03-20') };

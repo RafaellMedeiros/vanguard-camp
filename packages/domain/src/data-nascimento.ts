@@ -49,10 +49,12 @@ export class DataNascimento {
 
   /** Quem nasceu em 29/02 faz aniversário em 01/03 nos anos não bissextos. */
   idadeEm(referencia: DataCivil): number {
-    if (referencia.comparar(this.data) < 0) throw new DataInvalida('referência anterior ao nascimento');
+    if (referencia.comparar(this.data) < 0)
+      throw new DataInvalida('referência anterior ao nascimento');
     let { mes, dia } = this.data;
     if (mes === 2 && dia === 29 && !ehBissexto(referencia.ano)) [mes, dia] = [3, 1];
-    const fezAniversario = referencia.mes > mes || (referencia.mes === mes && referencia.dia >= dia);
+    const fezAniversario =
+      referencia.mes > mes || (referencia.mes === mes && referencia.dia >= dia);
     return referencia.ano - this.data.ano - (fezAniversario ? 0 : 1);
   }
 }

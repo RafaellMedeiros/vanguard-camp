@@ -25,7 +25,9 @@ export class ValorForaDaLista extends ErroDeDominio {
 
 export class PesoInvalido extends ErroDeDominio {
   constructor(valor: number) {
-    super(`Peso inválido: informe um valor maior que zero, com no máximo uma casa decimal (recebido: ${valor})`);
+    super(
+      `Peso inválido: informe um valor maior que zero, com no máximo uma casa decimal (recebido: ${valor})`,
+    );
   }
 }
 

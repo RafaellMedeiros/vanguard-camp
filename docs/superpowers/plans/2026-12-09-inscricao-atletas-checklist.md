@@ -31,7 +31,7 @@ Regra para marcar um item: **teste escrito e falhando → código mínimo → te
   Testar e implementar a criação: menor sem responsável dá erro; o aceite do menor fica registrado como feito pelo responsável; toda inscrição nasce **pendente**.
 - [x] **T9 — Mudanças de status**
   Testar e implementar aprovar, recusar (motivo obrigatório) e voltar para pendente (limpa o motivo), registrando quem alterou e quando.
-- [ ] **T10 — Editar inscrição e trocar foto**
+- [x] **T10 — Editar inscrição e trocar foto**
   Testar e implementar a edição de qualquer campo, revalidando as regras; por exemplo, mudar a data de nascimento para a de um menor passa a exigir responsável.
 
 ## Fase 2 — Portas e implementações em memória

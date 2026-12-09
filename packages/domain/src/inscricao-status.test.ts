@@ -38,14 +38,18 @@ describe('recusar', () => {
 
 describe('voltarParaPendente', () => {
   it('a partir de recusada: limpa o motivo e registra a alteração', () => {
-    const i = inscricaoAdulto().recusar('Foto ilegível', admin, t1).voltarParaPendente('admin-2', t2);
+    const i = inscricaoAdulto()
+      .recusar('Foto ilegível', admin, t1)
+      .voltarParaPendente('admin-2', t2);
     expect(i.status.valor).toBe('pendente');
     expect(i.motivoRecusa).toBeUndefined();
     expect(i.alteradaPor).toBe('admin-2');
     expect(i.alteradaEm).toEqual(t2);
   });
   it('a partir de aprovada', () => {
-    expect(inscricaoAdulto().aprovar(admin, t1).voltarParaPendente(admin, t2).status.valor).toBe('pendente');
+    expect(inscricaoAdulto().aprovar(admin, t1).voltarParaPendente(admin, t2).status.valor).toBe(
+      'pendente',
+    );
   });
 });
 

@@ -37,7 +37,9 @@ export class Academia {
   static criar(entrada: string): Academia {
     const nome = normalizar(entrada);
     if (nome === '') throw new AcademiaInvalida();
-    return nome.toLowerCase() === Academia.VANGUARD.toLowerCase() ? Academia.vanguard() : new Academia(nome);
+    return nome.toLowerCase() === Academia.VANGUARD.toLowerCase()
+      ? Academia.vanguard()
+      : new Academia(nome);
   }
 
   ehVanguard(): boolean {

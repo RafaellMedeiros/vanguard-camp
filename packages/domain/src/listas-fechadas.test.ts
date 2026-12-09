@@ -11,7 +11,17 @@ describe('Sexo', () => {
 
 describe('Faixa', () => {
   it('tem as faixas infantis e adultas, nessa ordem', () => {
-    expect(FAIXAS).toEqual(['branca', 'cinza', 'amarela', 'laranja', 'verde', 'azul', 'roxa', 'marrom', 'preta']);
+    expect(FAIXAS).toEqual([
+      'branca',
+      'cinza',
+      'amarela',
+      'laranja',
+      'verde',
+      'azul',
+      'roxa',
+      'marrom',
+      'preta',
+    ]);
   });
   it.each(FAIXAS)('aceita %s', (v) => expect(Faixa.criar(v).valor).toBe(v));
   it.each(['', 'vermelha', 'Preta', 'coral'])('rejeita %j', (v) => {
