@@ -56,19 +56,19 @@ Regra para marcar um item: **teste escrito e falhando → código mínimo → te
 
 ## Fase 4 — Casos de uso do admin
 
-- [ ] **T18 — Listar e detalhar inscrições**
+- [x] **T18 — Listar e detalhar inscrições**
   Testar e implementar a lista com filtro por status e busca por nome (sem diferença entre maiúsculas e acentos), além do detalhe com todos os dados.
-- [ ] **T19 — Aprovar e recusar**
+- [x] **T19 — Aprovar e recusar**
   Testar e implementar a aprovação e a recusa com motivo obrigatório, registrando o admin que fez a ação.
-- [ ] **T20 — Reabrir e alterar status**
+- [x] **T20 — Reabrir e alterar status**
   Testar e implementar a troca de status em qualquer direção, impedindo a reabertura de uma recusada quando já existe outra inscrição ativa com os mesmos dados.
-- [ ] **T21 — Editar inscrição (admin)**
+- [x] **T21 — Editar inscrição (admin)**
   Testar e implementar a edição de qualquer campo, mesmo depois do prazo; ao trocar a foto, a antiga é removida do armazenamento.
-- [ ] **T22 — Excluir inscrição**
+- [x] **T22 — Excluir inscrição**
   Testar e implementar a exclusão definitiva do registro e da foto. O teste garante que a auditoria guarda só a ação, o id, o admin e a data, sem dados pessoais.
-- [ ] **T23 — Exportar CSV**
+- [x] **T23 — Exportar CSV**
   Testar e implementar a exportação com cabeçalho, tratamento de vírgula, aspas e quebra de linha, em UTF-8 com BOM para abrir certo no Excel.
-- [ ] **T24 — Gerenciar campeonatos**
+- [x] **T24 — Gerenciar campeonatos**
   Testar e implementar criar, editar e ativar campeonato (ativar desativa o anterior) e o termo de consentimento provisório padrão.
 
 ## Fase 5 — Infra Supabase (sem testes automatizados, exceto mapeadores)

@@ -7,7 +7,7 @@ import type {
 
 export interface FiltroInscricoes {
   status?: StatusInscricaoValor;
-  /** Trecho do nome, sem diferenciar maiúsculas de minúsculas. */
+  /** Trecho do nome, sem diferenciar maiúsculas de minúsculas nem acentos. */
   busca?: string;
 }
 

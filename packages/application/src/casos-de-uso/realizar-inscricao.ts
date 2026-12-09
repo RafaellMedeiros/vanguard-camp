@@ -11,7 +11,6 @@ import {
   Telefone,
 } from '@vanguard-camp/domain';
 import {
-  ImagemInvalida,
   InscricaoDuplicada,
   InscricoesEncerradas,
   SemCampeonatoAtivo,
@@ -25,9 +24,7 @@ import type {
   ImagemEnviada,
   InscricaoRepository,
 } from '../ports';
-
-export const TAMANHO_MAXIMO_FOTO = 5 * 1024 * 1024;
-export const TIPOS_FOTO = ['image/jpeg', 'image/png', 'image/webp'] as const;
+import { validarImagem } from './validar-imagem';
 
 export interface PedidoInscricao {
   nome: string;
@@ -60,13 +57,6 @@ export interface DependenciasRealizarInscricao {
   fotos: FotoStorage;
   clock: Clock;
   ids: IdGenerator;
-}
-
-function validarImagem(imagem: ImagemEnviada): void {
-  if (!(TIPOS_FOTO as readonly string[]).includes(imagem.tipo))
-    throw new ImagemInvalida('use jpg, png ou webp');
-  if (imagem.bytes.byteLength === 0) throw new ImagemInvalida('arquivo vazio');
-  if (imagem.bytes.byteLength > TAMANHO_MAXIMO_FOTO) throw new ImagemInvalida('máximo de 5 MB');
 }
 
 export class RealizarInscricao {
