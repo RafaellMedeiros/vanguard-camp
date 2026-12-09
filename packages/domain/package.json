@@ -8,5 +8,9 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/inscricao.fixtures.ts"
   }
 }
