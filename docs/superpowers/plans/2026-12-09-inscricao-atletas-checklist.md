@@ -23,7 +23,7 @@ Regra para marcar um item: **teste escrito e falhando → código mínimo → te
   Testar e implementar o peso em kg: maior que zero e com no máximo uma casa decimal.
 - [x] **T5 — `NomeCompleto`, `Email`, `Academia`**
   Testar e implementar a validação de nome não vazio, e-mail opcional mas válido quando informado, e academia "Vanguard" ou outro nome em texto não vazio.
-- [ ] **T6 — `Responsavel` e `Consentimento`**
+- [x] **T6 — `Responsavel` e `Consentimento`**
   Testar e implementar o responsável (nome, telefone, parentesco; "outro" exige descrição) e o aceite do termo (data/hora, versão, se foi aceito pelo responsável).
 - [ ] **T7 — Agregado `Campeonato`**
   Testar e implementar o campeonato com nome, data, prazo, contato e termo; as inscrições ficam abertas até o prazo e fecham depois dele. Um atleta é menor se tiver menos de 18 anos na **data do evento**.

@@ -46,3 +46,15 @@ export class AcademiaInvalida extends ErroDeDominio {
     super('Academia inválida: informe "Vanguard" ou o nome da academia');
   }
 }
+
+export class ParentescoInvalido extends ErroDeDominio {
+  constructor(motivo: string) {
+    super(`Parentesco inválido: ${motivo}`);
+  }
+}
+
+export class ConsentimentoInvalido extends ErroDeDominio {
+  constructor(motivo: string) {
+    super(`Consentimento inválido: ${motivo}`);
+  }
+}
