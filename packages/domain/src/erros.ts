@@ -22,3 +22,9 @@ export class ValorForaDaLista extends ErroDeDominio {
     super(`${campo} inválido: "${valor}" (válidos: ${validos.join(', ')})`);
   }
 }
+
+export class PesoInvalido extends ErroDeDominio {
+  constructor(valor: number) {
+    super(`Peso inválido: informe um valor maior que zero, com no máximo uma casa decimal (recebido: ${valor})`);
+  }
+}
