@@ -8,3 +8,5 @@ export * from './recusar-inscricao';
 export * from './alterar-status';
 export * from './validar-imagem';
 export * from './editar-inscricao';
+export * from './excluir-inscricao';
+export * from './exportar-inscricoes-csv';

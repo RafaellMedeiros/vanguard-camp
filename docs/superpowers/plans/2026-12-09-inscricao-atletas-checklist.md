@@ -64,9 +64,9 @@ Regra para marcar um item: **teste escrito e falhando → código mínimo → te
   Testar e implementar a troca de status em qualquer direção, impedindo a reabertura de uma recusada quando já existe outra inscrição ativa com os mesmos dados.
 - [x] **T21 — Editar inscrição (admin)**
   Testar e implementar a edição de qualquer campo, mesmo depois do prazo; ao trocar a foto, a antiga é removida do armazenamento.
-- [ ] **T22 — Excluir inscrição**
+- [x] **T22 — Excluir inscrição**
   Testar e implementar a exclusão definitiva do registro e da foto. O teste garante que a auditoria guarda só a ação, o id, o admin e a data, sem dados pessoais.
-- [ ] **T23 — Exportar CSV**
+- [x] **T23 — Exportar CSV**
   Testar e implementar a exportação com cabeçalho, tratamento de vírgula, aspas e quebra de linha, em UTF-8 com BOM para abrir certo no Excel.
 - [ ] **T24 — Gerenciar campeonatos**
   Testar e implementar criar, editar e ativar campeonato (ativar desativa o anterior) e o termo de consentimento provisório padrão.
