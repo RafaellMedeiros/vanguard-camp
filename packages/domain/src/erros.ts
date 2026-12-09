@@ -10,3 +10,9 @@ export class TelefoneInvalido extends ErroDeDominio {
     super(`Telefone inválido: informe um celular com DDD (recebido: "${entrada}")`);
   }
 }
+
+export class DataInvalida extends ErroDeDominio {
+  constructor(motivo: string) {
+    super(`Data inválida: ${motivo}`);
+  }
+}
