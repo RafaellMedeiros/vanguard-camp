@@ -209,11 +209,22 @@ importers:
 
   apps/web: {}
 
-  packages/application: {}
+  packages/application:
+    dependencies:
+      '@vanguard-camp/domain':
+        specifier: workspace:*
+        version: link:../domain
 
   packages/domain: {}
 
-  packages/infra: {}
+  packages/infra:
+    dependencies:
+      '@vanguard-camp/application':
+        specifier: workspace:*
+        version: link:../application
+      '@vanguard-camp/domain':
+        specifier: workspace:*
+        version: link:../domain
 
 packages:
 
