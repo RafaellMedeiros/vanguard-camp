@@ -13,7 +13,7 @@ Regra para marcar um item: **teste escrito e falhando → código mínimo → te
 
 ## Fase 1 — Domínio (`packages/domain`)
 
-- [ ] **T1 — `Telefone`**
+- [x] **T1 — `Telefone`**
   Testar e implementar o objeto que aceita telefone com ou sem máscara, guarda só os dígitos e rejeita número sem DDD ou com tamanho inválido de celular.
 - [ ] **T2 — `DataNascimento` e cálculo de idade**
   Testar e implementar a data de nascimento e o cálculo de idade numa data de referência, incluindo o aniversário no próprio dia e quem nasceu em 29/02.
