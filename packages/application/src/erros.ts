@@ -51,3 +51,16 @@ export class InscricaoConflitante extends ErroDeDominio {
     );
   }
 }
+
+export class CampeonatoNaoEncontrado extends ErroDeDominio {
+  constructor() {
+    super('Campeonato não encontrado');
+  }
+}
+
+/** O texto do termo mudou, mas a versão não: as inscrições já feitas apontariam para o texto errado. */
+export class TermoSemNovaVersao extends ErroDeDominio {
+  constructor() {
+    super('Ao alterar o texto do termo, informe também uma nova versão');
+  }
+}

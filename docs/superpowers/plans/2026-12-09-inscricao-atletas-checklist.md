@@ -68,7 +68,7 @@ Regra para marcar um item: **teste escrito e falhando → código mínimo → te
   Testar e implementar a exclusão definitiva do registro e da foto. O teste garante que a auditoria guarda só a ação, o id, o admin e a data, sem dados pessoais.
 - [x] **T23 — Exportar CSV**
   Testar e implementar a exportação com cabeçalho, tratamento de vírgula, aspas e quebra de linha, em UTF-8 com BOM para abrir certo no Excel.
-- [ ] **T24 — Gerenciar campeonatos**
+- [x] **T24 — Gerenciar campeonatos**
   Testar e implementar criar, editar e ativar campeonato (ativar desativa o anterior) e o termo de consentimento provisório padrão.
 
 ## Fase 5 — Infra Supabase (sem testes automatizados, exceto mapeadores)

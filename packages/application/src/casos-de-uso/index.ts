@@ -10,3 +10,6 @@ export * from './validar-imagem';
 export * from './editar-inscricao';
 export * from './excluir-inscricao';
 export * from './exportar-inscricoes-csv';
+export * from './criar-campeonato';
+export * from './editar-campeonato';
+export * from './ativar-campeonato';
