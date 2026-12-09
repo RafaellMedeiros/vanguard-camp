@@ -1,4 +1,4 @@
-import type { IdGenerator } from '@vanguard-camp/application';
+import type { IdGenerator } from '../../ports';
 
 export class SequentialIdGenerator implements IdGenerator {
   private contador = 0;

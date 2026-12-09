@@ -1,4 +1,4 @@
-import type { FotoStorage, ImagemEnviada } from '@vanguard-camp/application';
+import type { FotoStorage, ImagemEnviada } from '../../ports';
 import { FotoRef } from '@vanguard-camp/domain';
 
 export class InMemoryFotoStorage implements FotoStorage {
