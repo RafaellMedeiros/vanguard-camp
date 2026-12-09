@@ -13,25 +13,25 @@ Regra para marcar um item: **teste escrito e falhando → código mínimo → te
 
 ## Fase 1 — Domínio (`packages/domain`)
 
-- [ ] **T1 — `Telefone`**
+- [x] **T1 — `Telefone`**
   Testar e implementar o objeto que aceita telefone com ou sem máscara, guarda só os dígitos e rejeita número sem DDD ou com tamanho inválido de celular.
-- [ ] **T2 — `DataNascimento` e cálculo de idade**
+- [x] **T2 — `DataNascimento` e cálculo de idade**
   Testar e implementar a data de nascimento e o cálculo de idade numa data de referência, incluindo o aniversário no próprio dia e quem nasceu em 29/02.
-- [ ] **T3 — `Sexo`, `Faixa`, `StatusInscricao`**
+- [x] **T3 — `Sexo`, `Faixa`, `StatusInscricao`**
   Testar e implementar as listas fechadas (faixas infantis e adultas, os status pendente/aprovada/recusada), rejeitando qualquer valor fora da lista.
-- [ ] **T4 — `Peso`**
+- [x] **T4 — `Peso`**
   Testar e implementar o peso em kg: maior que zero e com no máximo uma casa decimal.
-- [ ] **T5 — `NomeCompleto`, `Email`, `Academia`**
+- [x] **T5 — `NomeCompleto`, `Email`, `Academia`**
   Testar e implementar a validação de nome não vazio, e-mail opcional mas válido quando informado, e academia "Vanguard" ou outro nome em texto não vazio.
-- [ ] **T6 — `Responsavel` e `Consentimento`**
+- [x] **T6 — `Responsavel` e `Consentimento`**
   Testar e implementar o responsável (nome, telefone, parentesco; "outro" exige descrição) e o aceite do termo (data/hora, versão, se foi aceito pelo responsável).
-- [ ] **T7 — Agregado `Campeonato`**
+- [x] **T7 — Agregado `Campeonato`**
   Testar e implementar o campeonato com nome, data, prazo, contato e termo; as inscrições ficam abertas até o prazo e fecham depois dele. Um atleta é menor se tiver menos de 18 anos na **data do evento**.
-- [ ] **T8 — Criação de `Inscricao`**
+- [x] **T8 — Criação de `Inscricao`**
   Testar e implementar a criação: menor sem responsável dá erro; o aceite do menor fica registrado como feito pelo responsável; toda inscrição nasce **pendente**.
-- [ ] **T9 — Mudanças de status**
+- [x] **T9 — Mudanças de status**
   Testar e implementar aprovar, recusar (motivo obrigatório) e voltar para pendente (limpa o motivo), registrando quem alterou e quando.
-- [ ] **T10 — Editar inscrição e trocar foto**
+- [x] **T10 — Editar inscrição e trocar foto**
   Testar e implementar a edição de qualquer campo, revalidando as regras; por exemplo, mudar a data de nascimento para a de um menor passa a exigir responsável.
 
 ## Fase 2 — Portas e implementações em memória
