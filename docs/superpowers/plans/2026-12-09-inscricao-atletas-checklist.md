@@ -73,11 +73,11 @@ Regra para marcar um item: **teste escrito e falhando → código mínimo → te
 
 ## Fase 5 — Infra Supabase (sem testes automatizados, exceto mapeadores)
 
-- [ ] **T25 — Migrations do banco**
+- [x] **T25 — Migrations do banco**
   Criar as tabelas `campeonatos`, `inscricoes` e `audit_log`, um índice que impede duas inscrições ativas iguais no banco e uma restrição de um único campeonato ativo.
-- [ ] **T26 — Segurança do banco e fotos**
+- [x] **T26 — Segurança do banco e fotos**
   Configurar o RLS para que o público não acesse as tabelas diretamente (tudo passa pelo servidor), restringir o acesso dos admins ao login do Supabase Auth e deixar o bucket de fotos privado.
-- [ ] **T27 — Adaptadores Supabase**
+- [x] **T27 — Adaptadores Supabase**
   Implementar os repositórios, o armazenamento de fotos (redimensionamento com `sharp`, URL assinada curta), a auditoria e o limitador de tentativas reais. Os mapeadores entre domínio e linhas do banco ganham testes unitários.
 
 ## Fase 6 — Web (`apps/web`)
