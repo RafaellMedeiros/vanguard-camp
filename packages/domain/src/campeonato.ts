@@ -52,6 +52,19 @@ export class Campeonato {
     );
   }
 
+  /** Cópia com o estado de ativação alterado (o agregado é imutável). */
+  comAtivo(ativo: boolean): Campeonato {
+    return new Campeonato(
+      this.id,
+      this.nome,
+      this.dataEvento,
+      this.prazoInscricao,
+      this.contatoOrganizacao,
+      this.termo,
+      ativo,
+    );
+  }
+
   inscricoesAbertas(agora: Date): boolean {
     return agora.getTime() <= this.prazoInscricao.getTime();
   }

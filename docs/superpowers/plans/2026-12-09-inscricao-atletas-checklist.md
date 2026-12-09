@@ -38,7 +38,7 @@ Regra para marcar um item: **teste escrito e falhando → código mínimo → te
 
 - [x] **T11 — `InscricaoRepository` + testes de contrato**
   Definir a interface do repositório de inscrições e uma suíte de testes reutilizável (salvar, buscar por id, buscar a inscrição ativa ou a mais recente por telefone + nascimento, listar com filtro, remover) que roda contra a versão em memória.
-- [ ] **T12 — `CampeonatoRepository` + testes de contrato**
+- [x] **T12 — `CampeonatoRepository` + testes de contrato**
   Definir a interface do repositório de campeonatos e sua suíte de testes, cobrindo a regra de um único campeonato ativo e a busca do campeonato ativo.
 - [ ] **T13 — Fakes de apoio**
   Criar relógio fixo, gerador de ids sequencial, armazenamento de fotos em memória (com URL assinada falsa), limitador de tentativas por IP e log de auditoria em memória, para os casos de uso.

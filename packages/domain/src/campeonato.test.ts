@@ -68,3 +68,20 @@ describe('ehMenorNaDataDoEvento', () => {
     expect(c.ehMenorNaDataDoEvento(DataNascimento.criar('2027-04-01'))).toBe(true);
   });
 });
+
+describe('comAtivo', () => {
+  const c = Campeonato.criar(dados);
+  it('devolve cópia com o novo estado, sem alterar o original', () => {
+    const inativo = c.comAtivo(false);
+    expect(inativo.ativo).toBe(false);
+    expect(inativo.id).toBe(c.id);
+    expect(inativo.nome).toBe(c.nome);
+    expect(c.ativo).toBe(dados.ativo);
+  });
+  it('preserva os demais campos', () => {
+    const outro = c.comAtivo(!c.ativo);
+    expect(outro.prazoInscricao).toEqual(c.prazoInscricao);
+    expect(outro.dataEvento.iso).toBe(c.dataEvento.iso);
+    expect(outro.termo).toEqual(c.termo);
+  });
+});
