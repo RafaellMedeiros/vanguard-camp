@@ -52,7 +52,8 @@ export interface ContextoEdicao {
   agora: Date;
 }
 
-interface Estado extends DadosAtleta {
+/** Estado completo de uma inscrição, como persistido (usado para reconstituí-la do banco). */
+export interface EstadoInscricao extends DadosAtleta {
   id: string;
   campeonatoId: string;
   foto: FotoRef;
@@ -86,7 +87,7 @@ export class Inscricao {
   readonly alteradaEm: Date;
   readonly alteradaPor?: string;
 
-  private constructor(estado: Estado) {
+  private constructor(estado: EstadoInscricao) {
     this.id = estado.id;
     this.campeonatoId = estado.campeonatoId;
     this.nome = estado.nome;
@@ -123,6 +124,14 @@ export class Inscricao {
       status: StatusInscricao.criar('pendente'),
       alteradaEm: dados.criadaEm,
     });
+  }
+
+  /**
+   * Reconstitui uma inscrição já persistida. Não revalida regras de criação (o estado veio de
+   * um agregado válido); os objetos de valor do estado já garantem o formato de cada campo.
+   */
+  static reconstituir(estado: EstadoInscricao): Inscricao {
+    return new Inscricao(estado);
   }
 
   estaAtiva(): boolean {
@@ -188,7 +197,7 @@ export class Inscricao {
     });
   }
 
-  private estado(): Estado {
+  private estado(): EstadoInscricao {
     return { ...this };
   }
 }
