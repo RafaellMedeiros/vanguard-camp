@@ -58,3 +58,9 @@ export class ConsentimentoInvalido extends ErroDeDominio {
     super(`Consentimento inválido: ${motivo}`);
   }
 }
+
+export class CampeonatoInvalido extends ErroDeDominio {
+  constructor(motivo: string) {
+    super(`Campeonato inválido: ${motivo}`);
+  }
+}
