@@ -27,7 +27,7 @@ Regra para marcar um item: **teste escrito e falhando → código mínimo → te
   Testar e implementar o responsável (nome, telefone, parentesco; "outro" exige descrição) e o aceite do termo (data/hora, versão, se foi aceito pelo responsável).
 - [x] **T7 — Agregado `Campeonato`**
   Testar e implementar o campeonato com nome, data, prazo, contato e termo; as inscrições ficam abertas até o prazo e fecham depois dele. Um atleta é menor se tiver menos de 18 anos na **data do evento**.
-- [ ] **T8 — Criação de `Inscricao`**
+- [x] **T8 — Criação de `Inscricao`**
   Testar e implementar a criação: menor sem responsável dá erro; o aceite do menor fica registrado como feito pelo responsável; toda inscrição nasce **pendente**.
 - [ ] **T9 — Mudanças de status**
   Testar e implementar aprovar, recusar (motivo obrigatório) e voltar para pendente (limpa o motivo), registrando quem alterou e quando.

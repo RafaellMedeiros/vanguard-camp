@@ -1,0 +1,119 @@
+import type { Campeonato } from './campeonato';
+import type { DataNascimento } from './data-nascimento';
+import { FotoInvalida, ResponsavelObrigatorio } from './erros';
+import type { Faixa, Sexo } from './listas-fechadas';
+import { StatusInscricao } from './listas-fechadas';
+import type { Peso } from './peso';
+import { Consentimento, type Responsavel } from './responsavel';
+import type { Telefone } from './telefone';
+import type { Academia, Email, NomeCompleto } from './texto';
+
+/** Referência (caminho no storage privado) da foto do atleta. */
+export class FotoRef {
+  private constructor(readonly caminho: string) {}
+  static criar(caminho: string): FotoRef {
+    const c = caminho.trim();
+    if (c === '') throw new FotoInvalida();
+    return new FotoRef(c);
+  }
+}
+
+export interface DadosAtleta {
+  nome: NomeCompleto;
+  telefone: Telefone;
+  nascimento: DataNascimento;
+  sexo: Sexo;
+  faixa: Faixa;
+  peso: Peso;
+  academia: Academia;
+  email?: Email;
+}
+
+export interface DadosCriarInscricao extends DadosAtleta {
+  id: string;
+  campeonato: Campeonato;
+  foto: FotoRef;
+  /** Obrigatório para menor na data do evento; ignorado para maior. */
+  responsavel?: Responsavel;
+  /** Momento do aceite do termo (a versão vem do campeonato). */
+  aceiteEm: Date;
+  criadaEm: Date;
+}
+
+interface Estado extends DadosAtleta {
+  id: string;
+  campeonatoId: string;
+  foto: FotoRef;
+  responsavel?: Responsavel;
+  consentimento: Consentimento;
+  status: StatusInscricao;
+  motivoRecusa?: string;
+  criadaEm: Date;
+  alteradaEm: Date;
+  alteradaPor?: string;
+}
+
+/** Agregado imutável: cada operação devolve uma nova `Inscricao`. */
+export class Inscricao {
+  readonly id: string;
+  readonly campeonatoId: string;
+  readonly nome: NomeCompleto;
+  readonly telefone: Telefone;
+  readonly nascimento: DataNascimento;
+  readonly sexo: Sexo;
+  readonly faixa: Faixa;
+  readonly peso: Peso;
+  readonly academia: Academia;
+  readonly email?: Email;
+  readonly foto: FotoRef;
+  readonly responsavel?: Responsavel;
+  readonly consentimento: Consentimento;
+  readonly status: StatusInscricao;
+  readonly motivoRecusa?: string;
+  readonly criadaEm: Date;
+  readonly alteradaEm: Date;
+  readonly alteradaPor?: string;
+
+  private constructor(estado: Estado) {
+    this.id = estado.id;
+    this.campeonatoId = estado.campeonatoId;
+    this.nome = estado.nome;
+    this.telefone = estado.telefone;
+    this.nascimento = estado.nascimento;
+    this.sexo = estado.sexo;
+    this.faixa = estado.faixa;
+    this.peso = estado.peso;
+    this.academia = estado.academia;
+    if (estado.email) this.email = estado.email;
+    this.foto = estado.foto;
+    if (estado.responsavel) this.responsavel = estado.responsavel;
+    this.consentimento = estado.consentimento;
+    this.status = estado.status;
+    if (estado.motivoRecusa !== undefined) this.motivoRecusa = estado.motivoRecusa;
+    this.criadaEm = estado.criadaEm;
+    this.alteradaEm = estado.alteradaEm;
+    if (estado.alteradaPor !== undefined) this.alteradaPor = estado.alteradaPor;
+  }
+
+  static criar(dados: DadosCriarInscricao): Inscricao {
+    const menor = dados.campeonato.ehMenorNaDataDoEvento(dados.nascimento);
+    if (menor && !dados.responsavel) throw new ResponsavelObrigatorio();
+    const { campeonato, aceiteEm, responsavel, ...resto } = dados;
+    return new Inscricao({
+      ...resto,
+      campeonatoId: campeonato.id,
+      ...(menor && responsavel ? { responsavel } : {}),
+      consentimento: Consentimento.criar({
+        aceitoEm: aceiteEm,
+        versao: campeonato.termo.versao,
+        aceitoPeloResponsavel: menor,
+      }),
+      status: StatusInscricao.criar('pendente'),
+      alteradaEm: dados.criadaEm,
+    });
+  }
+
+  estaAtiva(): boolean {
+    return this.status.estaAtiva();
+  }
+}

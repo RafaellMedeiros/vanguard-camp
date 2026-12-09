@@ -64,3 +64,15 @@ export class CampeonatoInvalido extends ErroDeDominio {
     super(`Campeonato inválido: ${motivo}`);
   }
 }
+
+export class ResponsavelObrigatorio extends ErroDeDominio {
+  constructor() {
+    super('Responsável obrigatório: o atleta é menor de 18 anos na data do evento');
+  }
+}
+
+export class FotoInvalida extends ErroDeDominio {
+  constructor() {
+    super('Foto inválida: a referência da foto não pode ser vazia');
+  }
+}
