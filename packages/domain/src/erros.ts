@@ -76,3 +76,9 @@ export class FotoInvalida extends ErroDeDominio {
     super('Foto inválida: a referência da foto não pode ser vazia');
   }
 }
+
+export class MotivoRecusaObrigatorio extends ErroDeDominio {
+  constructor() {
+    super('Motivo da recusa obrigatório');
+  }
+}

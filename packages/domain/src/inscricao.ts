@@ -1,6 +1,6 @@
 import type { Campeonato } from './campeonato';
 import type { DataNascimento } from './data-nascimento';
-import { FotoInvalida, ResponsavelObrigatorio } from './erros';
+import { FotoInvalida, MotivoRecusaObrigatorio, ResponsavelObrigatorio } from './erros';
 import type { Faixa, Sexo } from './listas-fechadas';
 import { StatusInscricao } from './listas-fechadas';
 import type { Peso } from './peso';
@@ -115,5 +115,39 @@ export class Inscricao {
 
   estaAtiva(): boolean {
     return this.status.estaAtiva();
+  }
+
+  aprovar(alteradaPor: string, agora: Date): Inscricao {
+    return this.mudarStatus('aprovada', undefined, alteradaPor, agora);
+  }
+
+  recusar(motivo: string, alteradaPor: string, agora: Date): Inscricao {
+    const m = motivo.trim();
+    if (m === '') throw new MotivoRecusaObrigatorio();
+    return this.mudarStatus('recusada', m, alteradaPor, agora);
+  }
+
+  voltarParaPendente(alteradaPor: string, agora: Date): Inscricao {
+    return this.mudarStatus('pendente', undefined, alteradaPor, agora);
+  }
+
+  private mudarStatus(
+    status: 'pendente' | 'aprovada' | 'recusada',
+    motivoRecusa: string | undefined,
+    alteradaPor: string,
+    agora: Date,
+  ): Inscricao {
+    const { motivoRecusa: _antigo, ...resto } = this.estado();
+    return new Inscricao({
+      ...resto,
+      status: StatusInscricao.criar(status),
+      ...(motivoRecusa !== undefined ? { motivoRecusa } : {}),
+      alteradaPor,
+      alteradaEm: agora,
+    });
+  }
+
+  private estado(): Estado {
+    return { ...this };
   }
 }
