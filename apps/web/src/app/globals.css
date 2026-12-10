@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Marca */
+  --color-brand-black: #111315;
+  --color-brand-red: #B91C1C;
+
+  /* Status semânticos */
+  --color-status-pending: #B45309;
+  --color-status-pending-bg: #FEF3C7;
+  --color-status-pending-fg: #78350F;
+  --color-status-approved: #15803D;
+  --color-status-approved-bg: #DCFCE7;
+  --color-status-approved-fg: #14532D;
+  --color-status-rejected: #BA1A1A;
+  --color-status-rejected-bg: #FFDAD6;
+  --color-status-rejected-fg: #7F1D1D;
+
+  /* Faixas oficiais de Jiu-Jitsu */
+  --color-belt-branca: #F8FAFC;
+  --color-belt-cinza: #94A3B8;
+  --color-belt-amarela: #EAB308;
+  --color-belt-laranja: #EA580C;
+  --color-belt-verde: #16A34A;
+  --color-belt-azul: #2563EB;
+  --color-belt-roxa: #7C3AED;
+  --color-belt-marrom: #78350F;
+  --color-belt-preta: #18181B;
+
+  /* Superfícies Light (Stitch Design System — Vanguard Camp Athletic Matside) */
+  --color-light-primary: #93000B;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #B91C1C;
+  --color-light-on-primary-container: #FFCDC7;
+  --color-light-secondary: #9F3F37;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FF897D;
+  --color-light-on-secondary-container: #76211C;
+  --color-light-tertiary: #00497F;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #0061A6;
+  --color-light-on-tertiary-container: #C1DBFF;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FCF8FB;
+  --color-light-on-background: #1B1B1D;
+  --color-light-surface: #FCF8FB;
+  --color-light-surface-dim: #DCD9DC;
+  --color-light-surface-bright: #FCF8FB;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F6F3F5;
+  --color-light-surface-container: #F0EDEF;
+  --color-light-surface-container-high: #EAE7EA;
+  --color-light-surface-container-highest: #E5E1E4;
+  --color-light-on-surface: #1B1B1D;
+  --color-light-surface-variant: #FFDAD6;
+  --color-light-on-surface-variant: #5B403D;
+  --color-light-outline: #8F6F6C;
+  --color-light-outline-variant: #E4BEB9;
+  --color-light-inverse-surface: #303032;
+  --color-light-inverse-on-surface: #F3F0F2;
+  --color-light-inverse-primary: #FFB4AB;
+
+  /* Tipografia */
+  --font-display: "Red Hat Text", sans-serif;
+  --font-body: "Radio Canada Big", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+}
+
+body {
+  background-color: #FCF8FB;
+  color: #1B1B1D;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}

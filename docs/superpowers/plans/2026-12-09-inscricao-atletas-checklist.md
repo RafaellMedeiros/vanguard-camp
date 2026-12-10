@@ -82,15 +82,15 @@ Regra para marcar um item: **teste escrito e falhando → código mínimo → te
 
 ## Fase 6 — Web (`apps/web`)
 
-- [ ] **T28 — Ligação das camadas e formulários**
+- [x] **T28 — Ligação das camadas e formulários**
   Montar a composição que entrega os adaptadores reais aos casos de uso, com testes de conversão de formulário em comando e de erro de domínio em mensagem em português.
-- [ ] **T29 — Página `/inscricao`**
+- [x] **T29 — Página `/inscricao`**
   Construir o formulário mobile-first: a seção do responsável aparece para menor, há telas de "inscrições encerradas" e "sem campeonato ativo", e a confirmação diz "pendente".
-- [ ] **T30 — Página `/consulta`**
+- [x] **T30 — Página `/consulta`**
   Construir a consulta por telefone + data de nascimento, mostrando o resumo ou a mensagem genérica com o contato da organização.
-- [ ] **T31 — Área do admin: inscrições**
+- [x] **T31 — Área do admin: inscrições**
   Construir o login e a proteção das rotas `/admin`, a lista, o detalhe, aprovar/recusar/reabrir, a edição, a exclusão com confirmação e o botão de exportar CSV.
-- [ ] **T32 — Área do admin: campeonatos**
+- [x] **T32 — Área do admin: campeonatos**
   Construir as telas para criar e editar campeonato, ativar e configurar o texto e a versão do termo.
 - [ ] **T33 — Deploy**
   Criar o projeto Supabase de produção, aplicar as migrations, publicar na Vercel e criar as contas de admin manualmente.

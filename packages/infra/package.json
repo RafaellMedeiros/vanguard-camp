@@ -9,6 +9,10 @@
   },
   "main": "./src/index.ts",
   "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./supabase": "./src/supabase/index.ts"
+  },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
     "@vanguard-camp/application": "workspace:*",

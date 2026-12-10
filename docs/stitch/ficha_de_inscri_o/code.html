@@ -1,0 +1,513 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha de Inscrição — Vanguard Camp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-black': '#111315',
+        'brand-red': '#B91C1C',
+        'status-pending': '#B45309',
+        'status-pending-bg': '#FEF3C7',
+        'status-pending-fg': '#78350F',
+        'status-approved': '#15803D',
+        'status-approved-bg': '#DCFCE7',
+        'status-approved-fg': '#14532D',
+        'status-rejected': '#BA1A1A',
+        'status-rejected-bg': '#FFDAD6',
+        'status-rejected-fg': '#7F1D1D',
+        'belt-branca': '#F8FAFC',
+        'belt-cinza': '#94A3B8',
+        'belt-amarela': '#EAB308',
+        'belt-laranja': '#EA580C',
+        'belt-verde': '#16A34A',
+        'belt-azul': '#2563EB',
+        'belt-roxa': '#7C3AED',
+        'belt-marrom': '#78350F',
+        'belt-preta': '#18181B',
+        'light-primary': '#93000B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B91C1C',
+        'light-on-primary-container': '#FFCDC7',
+        'light-secondary': '#9F3F37',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF897D',
+        'light-on-secondary-container': '#76211C',
+        'light-tertiary': '#00497F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0061A6',
+        'light-on-tertiary-container': '#C1DBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF8FB',
+        'light-on-background': '#1B1B1D',
+        'light-surface': '#FCF8FB',
+        'light-surface-dim': '#DCD9DC',
+        'light-surface-bright': '#FCF8FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3F5',
+        'light-surface-container': '#F0EDEF',
+        'light-surface-container-high': '#EAE7EA',
+        'light-surface-container-highest': '#E5E1E4',
+        'light-on-surface': '#1B1B1D',
+        'light-surface-variant': '#FFDAD6',
+        'light-on-surface-variant': '#5B403D',
+        'light-outline': '#8F6F6C',
+        'light-outline-variant': '#E4BEB9',
+        'light-inverse-surface': '#303032',
+        'light-inverse-on-surface': '#F3F0F2',
+        'light-inverse-primary': '#FFB4AB',
+        'dark-primary': '#FFB4AB',
+        'dark-on-primary': '#690005',
+        'dark-primary-container': '#B91C1C',
+        'dark-on-primary-container': '#FFCDC7',
+        'dark-secondary': '#FFB4AB',
+        'dark-on-secondary': '#61110F',
+        'dark-secondary-container': '#802822',
+        'dark-on-secondary-container': '#FF9A8E',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0061A6',
+        'dark-on-tertiary-container': '#C1DBFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131315',
+        'dark-on-background': '#E5E1E4',
+        'dark-surface': '#131315',
+        'dark-surface-dim': '#131315',
+        'dark-surface-bright': '#39393B',
+        'dark-surface-container-lowest': '#0E0E10',
+        'dark-surface-container-low': '#1B1B1D',
+        'dark-surface-container': '#1F1F21',
+        'dark-surface-container-high': '#2A2A2C',
+        'dark-surface-container-highest': '#353437',
+        'dark-on-surface': '#E5E1E4',
+        'dark-surface-variant': '#5B403D',
+        'dark-on-surface-variant': '#E4BEB9',
+        'dark-outline': '#AB8985',
+        'dark-outline-variant': '#5B403D',
+        'dark-inverse-surface': '#E5E1E4',
+        'dark-inverse-on-surface': '#303032',
+        'dark-inverse-primary': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- CABEÇALHO COMPACTO -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="data:image/png;base64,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" alt="Logo Vanguard" class="w-9 h-9 rounded-full object-cover bg-brand-black shrink-0">
+          <span class="font-headline text-title-md text-light-on-surface tracking-tight" data-design-text-token="title-md">VANGUARD CAMP</span>
+        </div>
+        <a href="#consulta" class="inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-sm font-label text-label-md text-light-primary hover:underline whitespace-nowrap" data-design-text-token="label-md">
+          <span>Consultar inscrição</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-xl px-page-margin py-gutter-lg pb-section">
+
+      <!-- CARD DE DESTAQUE DO CAMPEONATO ATIVO -->
+      <section aria-label="Campeonato ativo">
+        <article data-component-id="card-hero" data-component-type="card" data-component-variant="filled" class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-brand-black text-light-on-primary">
+          <header class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-display-lg-mobile text-light-on-primary text-balance" data-design-text-token="display-lg-mobile">
+              1º Campeonato Vanguard de Jiu-Jitsu
+            </h1>
+          </header>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-inverse-surface text-light-inverse-on-surface">
+              <span class="material-symbols-outlined text-[16px] text-light-inverse-primary" aria-hidden="true">event</span>
+              <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">Data do evento: 15/03/2027</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+              <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">Inscrições até: 10/03/2027 às 23:59</span>
+            </span>
+          </div>
+        </article>
+      </section>
+
+      <!-- UPLOAD DE FOTO DO ATLETA -->
+      <section aria-labelledby="foto-titulo">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col items-center text-center gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+          <div class="w-24 h-24 rounded-full bg-light-surface-container flex items-center justify-center border border-light-outline-variant">
+            <span class="material-symbols-outlined text-[40px] text-light-on-surface-variant" aria-hidden="true">person</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="foto-titulo" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Foto do atleta</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Foto nítida do rosto para identificação • JPG, PNG ou WebP até 5 MB
+            </p>
+          </div>
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">photo_camera</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tirar foto ou escolher imagem</span>
+          </button>
+        </article>
+      </section>
+
+      <!-- SEÇÃO: DADOS DO ATLETA -->
+      <section aria-labelledby="dados-atleta-titulo">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-lg p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+          <header>
+            <h2 id="dados-atleta-titulo" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Dados do atleta</h2>
+          </header>
+
+          <div class="flex flex-col gap-gutter-lg">
+            <!-- Nome completo -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Nome completo *</span>
+              <input type="text" required placeholder="Ex.: Gabriel Souza Martins" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-1 focus:ring-light-primary transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- Telefone celular -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Telefone celular (com DDD) *</span>
+              <input type="tel" inputmode="numeric" required placeholder="(11) 99999-9999" aria-describedby="telefone-hint" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-1 focus:ring-light-primary tabular-nums transition-colors duration-state-change ease-state-change">
+              <span id="telefone-hint" class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Será usado junto com sua data de nascimento para consultar o status
+              </span>
+            </label>
+
+            <!-- Data de nascimento -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Data de nascimento *</span>
+              <input type="text" inputmode="numeric" required value="14/06/2012" placeholder="DD/MM/AAAA" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-1 focus:ring-light-primary tabular-nums transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- Sexo (Segmented control) -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Sexo *</span>
+              <div class="grid grid-cols-2 gap-gutter-sm" role="group" aria-label="Sexo">
+                <button type="button" data-seg="sexo" aria-pressed="true" class="min-h-[48px] px-gutter-md rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Masculino</span>
+                </button>
+                <button type="button" data-seg="sexo" aria-pressed="false" class="min-h-[48px] px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Feminino</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Faixa -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Faixa *</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Cinza a Verde: infantis</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-sm" role="group" aria-label="Faixa">
+                <button type="button" data-belt="Branca" class="min-h-[56px] px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface flex flex-col items-center justify-center gap-gutter-xs">
+                  <span class="inline-flex items-center w-10 h-3 rounded-sm overflow-hidden border border-light-outline shrink-0" aria-hidden="true">
+                    <span class="flex-1 h-full bg-belt-branca"></span>
+                    <span class="w-2.5 h-full bg-brand-black"></span>
+                  </span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Branca</span>
+                </button>
+                <button type="button" data-belt="Cinza" class="min-h-[56px] px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface flex flex-col items-center justify-center gap-gutter-xs">
+                  <span class="inline-flex items-center w-10 h-3 rounded-sm overflow-hidden border border-light-outline/40 shrink-0" aria-hidden="true">
+                    <span class="flex-1 h-full bg-belt-cinza"></span>
+                    <span class="w-2.5 h-full bg-brand-black"></span>
+                  </span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Cinza</span>
+                </button>
+                <button type="button" data-belt="Amarela" class="min-h-[56px] px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface flex flex-col items-center justify-center gap-gutter-xs">
+                  <span class="inline-flex items-center w-10 h-3 rounded-sm overflow-hidden border border-light-outline/40 shrink-0" aria-hidden="true">
+                    <span class="flex-1 h-full bg-belt-amarela"></span>
+                    <span class="w-2.5 h-full bg-brand-black"></span>
+                  </span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Amarela</span>
+                </button>
+                <button type="button" data-belt="Laranja" class="min-h-[56px] px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface flex flex-col items-center justify-center gap-gutter-xs">
+                  <span class="inline-flex items-center w-10 h-3 rounded-sm overflow-hidden border border-light-outline/40 shrink-0" aria-hidden="true">
+                    <span class="flex-1 h-full bg-belt-laranja"></span>
+                    <span class="w-2.5 h-full bg-brand-black"></span>
+                  </span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Laranja</span>
+                </button>
+                <button type="button" data-belt="Verde" aria-pressed="true" class="min-h-[56px] px-gutter-sm py-gutter-xs rounded border-2 border-light-primary bg-light-surface-container-low text-light-on-surface flex flex-col items-center justify-center gap-gutter-xs">
+                  <span class="inline-flex items-center w-10 h-3 rounded-sm overflow-hidden border border-light-outline/40 shrink-0" aria-hidden="true">
+                    <span class="flex-1 h-full bg-belt-verde"></span>
+                    <span class="w-2.5 h-full bg-brand-black"></span>
+                  </span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Verde</span>
+                </button>
+                <button type="button" data-belt="Azul" class="min-h-[56px] px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface flex flex-col items-center justify-center gap-gutter-xs">
+                  <span class="inline-flex items-center w-10 h-3 rounded-sm overflow-hidden border border-light-outline/40 shrink-0" aria-hidden="true">
+                    <span class="flex-1 h-full bg-belt-azul"></span>
+                    <span class="w-2.5 h-full bg-brand-black"></span>
+                  </span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Azul</span>
+                </button>
+                <button type="button" data-belt="Roxa" class="min-h-[56px] px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface flex flex-col items-center justify-center gap-gutter-xs">
+                  <span class="inline-flex items-center w-10 h-3 rounded-sm overflow-hidden border border-light-outline/40 shrink-0" aria-hidden="true">
+                    <span class="flex-1 h-full bg-belt-roxa"></span>
+                    <span class="w-2.5 h-full bg-brand-black"></span>
+                  </span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Roxa</span>
+                </button>
+                <button type="button" data-belt="Marrom" class="min-h-[56px] px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface flex flex-col items-center justify-center gap-gutter-xs">
+                  <span class="inline-flex items-center w-10 h-3 rounded-sm overflow-hidden border border-light-outline/40 shrink-0" aria-hidden="true">
+                    <span class="flex-1 h-full bg-belt-marrom"></span>
+                    <span class="w-2.5 h-full bg-brand-black"></span>
+                  </span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Marrom</span>
+                </button>
+                <button type="button" data-belt="Preta" class="min-h-[56px] px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface flex flex-col items-center justify-center gap-gutter-xs">
+                  <span class="inline-flex items-center w-10 h-3 rounded-sm overflow-hidden border border-brand-black shrink-0" aria-hidden="true">
+                    <span class="flex-1 h-full bg-belt-preta"></span>
+                    <span class="w-2.5 h-full bg-brand-red"></span>
+                  </span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Preta</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Peso atual (kg) -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Peso atual (kg) *</span>
+              <div class="relative flex items-center">
+                <input type="text" inputmode="decimal" required placeholder="76,5" class="w-full min-h-[48px] pl-gutter-md pr-12 py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-1 focus:ring-light-primary tabular-nums transition-colors duration-state-change ease-state-change">
+                <span class="absolute right-gutter-md font-label text-label-md text-light-on-surface-variant pointer-events-none" data-design-text-token="label-md">kg</span>
+              </div>
+            </label>
+
+            <!-- Academia / Equipe -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Academia / Equipe *</span>
+              <div class="grid grid-cols-2 gap-gutter-sm" role="group" aria-label="Academia ou Equipe">
+                <button type="button" id="chip-vanguard" aria-pressed="false" class="min-h-[48px] px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Vanguard</span>
+                </button>
+                <button type="button" id="chip-outra" aria-pressed="true" class="min-h-[48px] px-gutter-md rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Outra academia</span>
+                </button>
+              </div>
+              <div id="outra-academia-wrapper" class="flex flex-col gap-gutter-xs">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nome da academia ou equipe *</span>
+                  <input type="text" placeholder="Ex.: Alliance São Paulo" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </label>
+              </div>
+            </div>
+
+            <!-- E-mail (opcional) -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">E-mail (opcional)</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant pointer-events-none" aria-hidden="true">mail</span>
+                <input type="email" inputmode="email" placeholder="atleta@email.com" class="w-full min-h-[48px] pl-10 pr-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-1 focus:ring-light-primary transition-colors duration-state-change ease-state-change">
+              </div>
+            </label>
+          </div>
+        </article>
+      </section>
+
+      <!-- SEÇÃO CONDICIONAL: RESPONSÁVEL LEGAL -->
+      <section aria-labelledby="responsavel-titulo">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-lg p-gutter-lg rounded-md bg-light-surface-container-low border border-light-primary/40">
+          <header class="flex flex-col gap-gutter-sm">
+            <h2 id="responsavel-titulo" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Responsável legal</h2>
+            <div class="flex items-start gap-gutter-sm p-gutter-md rounded bg-light-surface-variant text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+              <p class="font-body text-body-sm text-pretty" data-design-text-token="body-sm">
+                Atleta menor de 18 anos na data do evento — informe os dados do responsável legal.
+              </p>
+            </div>
+          </header>
+
+          <div class="flex flex-col gap-gutter-lg">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Nome completo do responsável *</span>
+              <input type="text" required placeholder="Ex.: Marcos Martins" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Telefone do responsável (com DDD) *</span>
+              <input type="tel" inputmode="numeric" required placeholder="(11) 98888-1234" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-1 focus:ring-light-primary tabular-nums">
+            </label>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Parentesco *</span>
+              <div class="grid grid-cols-3 gap-gutter-sm" role="group" aria-label="Parentesco">
+                <button type="button" data-parentesco="Pai" aria-pressed="false" class="min-h-[48px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Pai</span>
+                </button>
+                <button type="button" data-parentesco="Mãe" aria-pressed="false" class="min-h-[48px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Mãe</span>
+                </button>
+                <button type="button" data-parentesco="Outro" aria-pressed="true" class="min-h-[48px] px-gutter-sm rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Outro</span>
+                </button>
+              </div>
+              <div id="outro-parentesco-wrapper" class="flex flex-col gap-gutter-xs">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Qual parentesco? *</span>
+                  <input type="text" placeholder="Ex.: Tio, Avó, Tutor legal" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </label>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SEÇÃO: TERMO DE USO DE DADOS (LGPD) -->
+      <section aria-labelledby="lgpd-titulo">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 id="lgpd-titulo" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Termo de uso de dados (LGPD)</h2>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Versão 1.0</span>
+          </header>
+
+          <div class="h-32 overflow-y-auto p-gutter-md rounded bg-light-surface-container-low border border-light-surface-container-high font-body text-body-sm text-light-on-surface-variant text-pretty">
+            <p>
+              Os dados pessoais e a imagem informados nesta ficha serão utilizados exclusivamente pela organização do Vanguard Camp para identificação do atleta, conferência de inscrição e organização do evento esportivo, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
+            </p>
+            <p class="mt-2">
+              Em caso de atleta menor de 18 anos na data do evento, o consentimento deve ser concedido por seu responsável legal. A exclusão definitiva dos dados pode ser solicitada a qualquer momento junto à secretaria da organização.
+            </p>
+          </div>
+
+          <label class="flex items-start gap-gutter-md min-h-[48px] cursor-pointer">
+            <input type="checkbox" required class="mt-1 w-5 h-5 rounded border-light-outline text-light-primary focus:ring-light-primary shrink-0">
+            <span class="font-body text-body-sm text-light-on-surface text-pretty" data-design-text-token="body-sm">
+              Na qualidade de responsável legal informado acima, li e aceito o termo de uso de dados pessoais para organização do campeonato.
+            </span>
+          </label>
+        </article>
+      </section>
+
+      <!-- RODAPÉ: BOTÃO PRIMÁRIO LARGO -->
+      <footer class="pt-gutter-sm">
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full min-h-[52px] inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container active:opacity-90 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Enviar inscrição</span>
+        </button>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const toggleGroup = (buttons, onSelect) => {
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            buttons.forEach((b) => {
+              b.setAttribute('aria-pressed', 'false');
+              b.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+              b.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+            });
+            btn.setAttribute('aria-pressed', 'true');
+            btn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+            btn.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+            if (onSelect) onSelect(btn);
+          });
+        });
+      };
+
+      toggleGroup(document.querySelectorAll('[data-seg="sexo"]'));
+
+      const beltBtns = document.querySelectorAll('[data-belt]');
+      beltBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          beltBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('border-2', 'border-light-primary', 'bg-light-surface-container-low');
+            b.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+          btn.classList.add('border-2', 'border-light-primary', 'bg-light-surface-container-low');
+        });
+      });
+
+      const chipVanguard = document.getElementById('chip-vanguard');
+      const chipOutra = document.getElementById('chip-outra');
+      const outraWrapper = document.getElementById('outra-academia-wrapper');
+      toggleGroup([chipVanguard, chipOutra], (selected) => {
+        outraWrapper.classList.toggle('hidden', selected === chipVanguard);
+      });
+
+      const parentescoBtns = document.querySelectorAll('[data-parentesco]');
+      const outroParentescoWrapper = document.getElementById('outro-parentesco-wrapper');
+      toggleGroup(parentescoBtns, (selected) => {
+        outroParentescoWrapper.classList.toggle('hidden', selected.getAttribute('data-parentesco') !== 'Outro');
+      });
+    })();
+  </script>
+
+
+</body></html>
